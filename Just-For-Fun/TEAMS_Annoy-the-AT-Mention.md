@@ -124,3 +124,17 @@ if ($hWnd -ne [IntPtr]::Zero) {
 }
 
 ```
+
+ To keep windows computers from thinking its idle (prevents screensaver and teams away status)
+
+ ```powershell
+Add-Type -AssemblyName System.Windows.Forms
+
+#This runs the script for 4 hours (240 minutes), change the number how you see fit.
+for ($i=0;$i -le 240;$i++){
+
+    [System.Windows.Forms.SendKeys]::SendWait('{NUMLOCK}')
+    Start-Sleep -Seconds 60
+    write-host -ForegroundColor Red $i
+}
+```
