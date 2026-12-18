@@ -22,6 +22,11 @@ while (($i -ne 1) -or ($HashRegEx -ne $True)){
 $OriginalHash = read-host -prompt "What is the hash provided? (Supported Algorithms: MD5, SHA1, SHA256, SHA512)"
 $OriginalHash = $OriginalHash.Trim()
 
+#This below is mainly used when comparing hashes from Microsoft update catalog since for some reason they encode the hash values in base64
+if ($OriginalHash -match '^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$'){
+    $OriginalHash = [BitConverter]::ToString([Convert]::FromBase64String($OriginalHash)).Replace('-', '')
+}
+
 switch ($OriginalHash.length){
     32 {$HashAlgorithm = "md5";$i = 1;$HashRegEx = $OriginalHash -match '[A-Fa-f0-9]{32}';TestRegEx}
     40 {$HashAlgorithm = "sha1";$i = 1;$HashRegEx = $OriginalHash -match '[A-Fa-f0-9]{40}';TestRegEx}
